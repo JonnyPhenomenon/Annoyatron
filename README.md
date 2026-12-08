@@ -1,12 +1,12 @@
 # Annoyatron
 The ultimate prank noisemaker toy that you can customize yourself!
-This project focuses on arduino compatible code that runs on an AtTINY402 8pin microcontroller powered by a 3v 2032 battery and a typical PC speaker.  Future code will hopefully add support for the STC8G1K08A chip. 
+This project focuses on arduino compatible code that runs on an AtTINY402 8pin or STC8G1K08A microcontroller powered by a 3v 2032 battery and a typical PC speaker.  
 Both chips work perfectly off of a 3v coin cell and support incredibly low power sleep states, so the toys can supposedly run for years on a single battery.  
 
-The code is intended to allow me to add new features to the ones that are included on many of these super inexpensive gizmos you can get online. The toys themselves have exposed programming pins on them so adding updated firmware to them is really really easy. 
+The project is intended to allow me to add new features to the ones that are included on many of these super inexpensive gizmos you can get online. The toys themselves have exposed programming pins on them so adding updated firmware to them is really really easy. 
 The devices I've found which use the attiny402 chips have been kind enough to leave the firmware as readable (no burned fuses) so you can easily pull the firmware off of the device yourself. - I don't actually know how to read machine code, so I took the observation route instead. 
 I mostly just wanted to add "BIOS Error Beep Code" sounds to the thing, but I kind of went down the rabbit hole pretty deep.   
-I found that the chips themselves are only like 50 cents a piece, and coin cell battery holders are only about 1$ in bulk, so I ordered 15 of each.  The chips are a pretty small SOIC footprint, but soldering them to a little SOIC to breadboard friendly 8 pin DIP was easy and good practice too.  You can get PC Speakers in bulk 
+I found that the chips themselves are only like 50 cents a piece, and coin cell battery holders are only about 1$ in bulk, so I ordered 15 of each.  The chips are a pretty small SOIC footprint, but soldering them to a little SOIC to breadboard friendly 8 pin DIP was easy and good practice too.  You can get PC Speakers in bulk for 10 cents a piece. 
 
 My fascination with prank noisemakers started out over 30 years ago when I had hidden a light sensitive buzzer in my coworkers office, which he was convinced was due to a bad light fixture, and caused him to sit in his windowless office completely in the dark because "That damned light is driving me NUTS!".   (Sorry Ron!)
 After that, I made some with 555 timers, running off of a 9v battery which would emit a sharp tenth-of-a-second chirp every 6-7 minutes or so which was IMPOSSIBLE to find. - but the battery life was terrible and left me wanting more.
@@ -28,7 +28,7 @@ Starting at 84-85% duty cycle and sweeps to ~51-52% over 9.4ms, then back out to
 it then fades back in to approximately 52% duty cycle over the next 13.7ms, and out to 98% duty cycle over 18.6ms.
 then it then fades back in to 52% duty cycle over 13.7ms again, and out to 98% duty over 14.6ms where it continues playing (at 98% duty) for another 103.6ms.  total playtime is just short of 200ms. 
 Mode 7 plays the 4khz cricket sound but with 5 pulses instead of 3 and it repeats it twice. Total play time is 520ms.  
-The selected sound is retained by the device when powered off and on again, but the interval table is reset. 
+The selected sound is retained by the device when powered off and on again, but the interval table is reset to the default.  
 
 the stock fuses on the atTiny402 are set to: 0x001280: 00 00 02 FF 00 F6 07 00 00 xx xx xx xx xx xx xx
 
