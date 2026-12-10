@@ -1,7 +1,11 @@
 # Annoyatron
 The ultimate prank noisemaker toy that you can customize yourself!
-This project focuses on arduino compatible code that runs on an AtTINY402 8pin or STC8G1K08A microcontroller powered by a 3v 2032 battery and a typical PC speaker.  
+This project originally focuses on arduino compatible code that runs on an AtTINY402 8pin microcontroller powered by a 3v 2032 battery and a typical PC speaker.  
+I've now ported it to run on the STC8G1K08A chip as well. 
 Both chips work perfectly off of a 3v coin cell and support incredibly low power sleep states, so the toys can supposedly run for years on a single battery.  
+Notes about power draw: (By my measurements with a fluke 17b+ meter)
+The AtTINY402 consumes only 0.7 µA (that's MICROamps) when it is in sleep mode, and 23-28mA (milliamps) when it is playing a sound. I think I might be able to get that current draw down a bit with better code...
+The STC8 consumes 1.2µA in sleep, but less than 12.5mA when it plays a sound. 
 
 The project is intended to allow me to add new features to the ones that are included on many of these super inexpensive gizmos you can get online. The toys themselves have exposed programming pins on them so adding updated firmware to them is really really easy. 
 The devices I've found which use the attiny402 chips have been kind enough to leave the firmware as readable (no burned fuses) so you can easily pull the firmware off of the device yourself. - I don't actually know how to read machine code, so I took the observation route instead. 
